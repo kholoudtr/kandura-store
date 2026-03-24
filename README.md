@@ -1,59 +1,73 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Kandura Store - Enterprise Backend Ecosystem (Laravel 12) 🚀
+Kandura Store is a high-end, specialized e-commerce engine built with Laravel 12. It is specifically designed to handle the complex workflow of traditional tailoring, featuring a sophisticated Tailoring Customization Engine, real-time mobile integration via Firebase, and secure OAuth2 via Laravel Passport.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+ Advanced Tailoring & Customization (User-Controlled)
+The core of this project is the unprecedented control it gives customers over their attire:
 
-## About Laravel
+Granular Component Selection: Customers can customize every part (Collar, Cuff, Pocket, Placket, and Fabric) using the DesignOptionItems logic.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Precision Measurement Profiles: A dedicated system to store and link detailed body measurements (measurements table) to each order item for perfect tailoring.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Selection Persistence: Uses DesignOptionSelections to bridge the customer's specific choices with the production workflow.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+ Real-time Suite & Event-Driven Logic
+Firebase Cloud Messaging (FCM): Fully integrated via config/firebase.php for instant mobile push notifications regarding order updates and wallet activity.
 
-## Learning Laravel
+Event-Driven Architecture: Utilizes Laravel Observers (e.g., OrderObserver) to trigger automated actions like status updates and notification dispatches.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Multi-Channel Alerts: Supports Database, Mail, and FCM notification channels for a seamless user experience.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+ Security, Auth & Internationalization
+Laravel Passport (OAuth2): Industrial-strength API security handling personal access tokens and secure client authentication.
 
-## Laravel Sponsors
+Role-Based Access Control (RBAC): Granular permissions for Super-Admins, Admins, and Customers to ensure data integrity.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Localization (Multi-language): Fully configured for Arabic and English support using localization middleware and language files.
 
-### Premium Partners
+ Financial & Payment Ecosystem
+Hybrid Payment Gateway:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Stripe Integration & Webhooks: Secure credit card processing with automated webhook handling for real-time transaction verification.
 
-## Contributing
+Internal Digital Wallet: Users can manage balances, deposit funds, and pay directly from their internal wallet.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Automated Accounting: System-generated PDF Invoices and a detailed transaction history (transactions table) for all financial movements.
 
-## Code of Conduct
+ Technical Stack & Patterns
+Framework: Laravel 12.x (PHP 8.2+)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Authentication: Laravel Passport (OAuth2).
 
-## Security Vulnerabilities
+Real-time: Firebase Cloud Messaging (FCM).
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Architecture: Service-Oriented Architecture (SOA) - Business logic encapsulated in app/Services.
 
-## License
+Design Patterns: Strategy Pattern (for Payments) and Observer Pattern (for Events).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+ Installation & Setup Guide
+1. Clone the Repository
+Bash
+git clone https://github.com/kholoudtr/kandura-store.git
+cd kandura-store
+2. Install Dependencies
+Bash
+composer install
+npm install && npm run build
+3. Environment Configuration
+Create your .env file and update the database, Stripe, and Firebase credentials:
+
+Bash
+cp .env.example .env
+php artisan key:generate
+4. Database & Passport Setup
+Run migrations, seed the database, and generate Passport encryption keys:
+
+Bash
+php artisan migrate --seed
+php artisan passport:install
+5. Storage & Linking
+Bash
+php artisan storage:link
+6. Run the Server
+Bash
+php artisan serve
